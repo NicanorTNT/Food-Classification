@@ -4,6 +4,7 @@ import os
 import time
 import copy
 import torch
+import torchvision
 import numpy as np
 import torch.nn as nn
 import torch.optim as optim
@@ -41,8 +42,10 @@ def imshow(inp, title=None):
     inp = std * inp + mean
     inp = np.clip(inp, 0, 1)
     plt.imshow(inp)
+
     if title is not None:
         plt.title(title)
+
     plt.pause(0.001)  # pause a bit so that plots are updated
 
 
@@ -210,9 +213,7 @@ def plotValues(rangePlot, trainLossPlot, validLossPlot, trainAccPlot, validAccPl
 
 
 def train_models_base():
-    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x),
-                                              data_transforms[x])
-                      for x in ['train', 'valid']}
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in ['train', 'valid']}
 
     for i in ['resnet18', 'resnet34', 'resnet50', 'resnet101']:
         print('------------------------------------------------------------------------')
@@ -251,9 +252,7 @@ def train_models_base():
 
 
 def train_batch_size(batchs):
-    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x),
-                                              data_transforms[x])
-                      for x in ['train', 'valid']}
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in ['train', 'valid']}
 
     for i in batchs:
         print('------------------------------------------------------------------------')
@@ -286,15 +285,12 @@ def train_batch_size(batchs):
 
 
 def train_optimizer():
-    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x),
-                                              data_transforms[x])
-                      for x in ['train', 'valid']}
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in ['train', 'valid']}
 
     for i in ['SGD', 'Adam']:
         print('------------------------------------------------------------------------')
         print(i)
-        dataloaders = {x: torch.utils.data.DataLoader(image_datasets[x], batch_size=8,
-                                                      shuffle=True, num_workers=8)
+        dataloaders = {x: torch.utils.data.DataLoader(image_datasets[x], batch_size=8, shuffle=True, num_workers=8)
                        for x in ['train', 'valid']}
         dataset_sizes = {x: len(image_datasets[x]) for x in ['train', 'valid']}
         class_names = image_datasets['train'].classes
@@ -320,7 +316,25 @@ def train_optimizer():
 
         train_model(model=model_ft, criterion=criterion, optimizer=optimizer_ft, scheduler=exp_lr_scheduler,
                     device=device, dataloaders=dataloaders, dataset_sizes=dataset_sizes,
-                    modelString='resnet50', batchSize=8,                     optimizerString=i)
+                    modelString='resnet50', batchSize=8, optimizerString=i)
+
+
+def show_examples_classes():
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in
+                      ['train', 'valid']}
+
+    dataloaders = {x: torch.utils.data.DataLoader(image_datasets[x], batch_size=8, shuffle=True, num_workers=8)
+                   for x in ['train', 'valid']}
+
+    inputs, classes = next(iter(dataloaders['train']))
+
+    # Make a grid from batch
+    out = torchvision.utils.make_grid(inputs)
+    class_names = image_datasets['train'].classes
+
+    imshow(out, title=[class_names[x] for x in classes])
+    plt.ioff()
+    plt.show()
 
 
 if __name__ == '__main__':
@@ -331,10 +345,9 @@ if __name__ == '__main__':
 
     # train_models_base()  # Try different models
     # train_batch_size([8, 16, 32, 64, 128])
-    train_optimizer()
+    # train_optimizer()
 
-    # plt.ioff()
-    # plt.show()
+    show_examples_classes()
 
     current_time = datetime.now().strftime("%H:%M:%S")
     print("Current Time =", current_time, current_time_start)
