@@ -1,0 +1,128 @@
+! 18
+Epoch: 01 | Epoch Time: 1m 11s
+	Train Loss: 4.129 | Train Acc @1:  36.02% | Train Acc @5:  53.84%
+	Valid Loss: 0.989 | Valid Acc @1:  71.71% | Valid Acc @5:  95.72%
+Epoch: 02 | Epoch Time: 1m 10s
+	Train Loss: 0.980 | Train Acc @1:  71.72% | Train Acc @5:  97.14%
+	Valid Loss: 1.069 | Valid Acc @1:  72.70% | Valid Acc @5:  96.71%
+Epoch: 03 | Epoch Time: 1m 11s
+	Train Loss: 0.863 | Train Acc @1:  72.77% | Train Acc @5:  97.97%
+	Valid Loss: 0.865 | Valid Acc @1:  69.74% | Valid Acc @5:  97.37%
+Epoch: 04 | Epoch Time: 1m 11s
+	Train Loss: 0.618 | Train Acc @1:  79.29% | Train Acc @5:  98.72%
+	Valid Loss: 0.637 | Valid Acc @1:  77.63% | Valid Acc @5:  98.36%
+Epoch: 05 | Epoch Time: 1m 11s
+	Train Loss: 0.486 | Train Acc @1:  83.51% | Train Acc @5:  99.36%
+	Valid Loss: 0.669 | Valid Acc @1:  80.26% | Valid Acc @5:  99.67%
+Epoch: 06 | Epoch Time: 1m 11s
+	Train Loss: 0.360 | Train Acc @1:  87.65% | Train Acc @5:  99.74%
+	Valid Loss: 0.753 | Valid Acc @1:  78.95% | Valid Acc @5:  99.01%
+Epoch: 07 | Epoch Time: 1m 10s
+	Train Loss: 0.202 | Train Acc @1:  93.26% | Train Acc @5:  99.85%
+	Valid Loss: 0.651 | Valid Acc @1:  83.88% | Valid Acc @5:  98.36%
+Epoch: 08 | Epoch Time: 1m 11s
+	Train Loss: 0.121 | Train Acc @1:  96.34% | Train Acc @5: 100.00%
+	Valid Loss: 0.638 | Valid Acc @1:  84.21% | Valid Acc @5:  99.01%
+Epoch: 09 | Epoch Time: 1m 11s
+	Train Loss: 0.090 | Train Acc @1:  97.18% | Train Acc @5:  99.96%
+	Valid Loss: 0.647 | Valid Acc @1:  84.21% | Valid Acc @5:  98.36%
+Epoch: 10 | Epoch Time: 1m 12s
+	Train Loss: 0.063 | Train Acc @1:  98.31% | Train Acc @5: 100.00%
+	Valid Loss: 0.639 | Valid Acc @1:  83.55% | Valid Acc @5:  98.36%
+Test Loss: 0.732 | Test Acc @1:  77.22% | Test Acc @5:  98.27%
+! 34
+Epoch: 01 | Epoch Time: 1m 22s
+	Train Loss: 3.652 | Train Acc @1:  42.47% | Train Acc @5:  60.02%
+	Valid Loss: 0.984 | Valid Acc @1:  73.36% | Valid Acc @5:  96.38%
+Epoch: 02 | Epoch Time: 1m 22s
+	Train Loss: 0.974 | Train Acc @1:  71.68% | Train Acc @5:  96.83%
+	Valid Loss: 0.913 | Valid Acc @1:  68.75% | Valid Acc @5:  95.72%
+Epoch: 03 | Epoch Time: 1m 22s
+	Train Loss: 0.842 | Train Acc @1:  73.26% | Train Acc @5:  97.67%
+	Valid Loss: 1.030 | Valid Acc @1:  71.05% | Valid Acc @5:  95.39%
+Epoch: 04 | Epoch Time: 1m 22s
+	Train Loss: 0.623 | Train Acc @1:  79.43% | Train Acc @5:  99.17%
+	Valid Loss: 0.961 | Valid Acc @1:  68.42% | Valid Acc @5:  98.36%
+Epoch: 05 | Epoch Time: 1m 22s
+	Train Loss: 0.507 | Train Acc @1:  82.94% | Train Acc @5:  99.25%
+	Valid Loss: 0.733 | Valid Acc @1:  75.99% | Valid Acc @5:  98.68%
+Epoch: 06 | Epoch Time: 1m 24s
+	Train Loss: 0.350 | Train Acc @1:  88.29% | Train Acc @5:  99.70%
+	Valid Loss: 0.601 | Valid Acc @1:  80.59% | Valid Acc @5:  99.34%
+Epoch: 07 | Epoch Time: 1m 24s
+	Train Loss: 0.235 | Train Acc @1:  92.47% | Train Acc @5:  99.85%
+	Valid Loss: 0.645 | Valid Acc @1:  79.93% | Valid Acc @5:  98.36%
+Epoch: 08 | Epoch Time: 1m 25s
+	Train Loss: 0.157 | Train Acc @1:  95.14% | Train Acc @5:  99.96%
+	Valid Loss: 0.510 | Valid Acc @1:  84.87% | Valid Acc @5:  99.67%
+Epoch: 09 | Epoch Time: 1m 25s
+	Train Loss: 0.096 | Train Acc @1:  97.21% | Train Acc @5: 100.00%
+	Valid Loss: 0.494 | Valid Acc @1:  85.20% | Valid Acc @5:  99.67%
+Epoch: 10 | Epoch Time: 1m 25s
+	Train Loss: 0.068 | Train Acc @1:  97.93% | Train Acc @5: 100.00%
+	Valid Loss: 0.468 | Valid Acc @1:  85.86% | Valid Acc @5:  99.67%
+Test Loss: 0.651 | Test Acc @1:  82.18% | Test Acc @5:  99.07%
+! 50
+Epoch: 01 | Epoch Time: 1m 34s
+	Train Loss: 2.877 | Train Acc @1:  48.90% | Train Acc @5:  69.23%
+	Valid Loss: 0.834 | Valid Acc @1:  73.36% | Valid Acc @5:  98.03%
+Epoch: 02 | Epoch Time: 1m 30s
+	Train Loss: 0.930 | Train Acc @1:  70.66% | Train Acc @5:  96.68%
+	Valid Loss: 1.140 | Valid Acc @1:  69.41% | Valid Acc @5:  95.72%
+Epoch: 03 | Epoch Time: 1m 30s
+	Train Loss: 0.874 | Train Acc @1:  71.86% | Train Acc @5:  97.29%
+	Valid Loss: 0.989 | Valid Acc @1:  73.36% | Valid Acc @5:  95.72%
+Epoch: 04 | Epoch Time: 1m 30s
+	Train Loss: 0.718 | Train Acc @1:  76.91% | Train Acc @5:  98.46%
+	Valid Loss: 0.630 | Valid Acc @1:  80.26% | Valid Acc @5:  99.34%
+Epoch: 05 | Epoch Time: 1m 30s
+	Train Loss: 0.531 | Train Acc @1:  82.04% | Train Acc @5:  99.32%
+	Valid Loss: 0.717 | Valid Acc @1:  79.93% | Valid Acc @5:  98.03%
+Epoch: 06 | Epoch Time: 1m 30s
+	Train Loss: 0.394 | Train Acc @1:  86.59% | Train Acc @5:  99.74%
+	Valid Loss: 0.572 | Valid Acc @1:  82.24% | Valid Acc @5:  98.68%
+Epoch: 07 | Epoch Time: 1m 31s
+	Train Loss: 0.254 | Train Acc @1:  91.22% | Train Acc @5:  99.89%
+	Valid Loss: 0.560 | Valid Acc @1:  83.88% | Valid Acc @5:  98.68%
+Epoch: 08 | Epoch Time: 1m 30s
+	Train Loss: 0.134 | Train Acc @1:  95.48% | Train Acc @5:  99.96%
+	Valid Loss: 0.534 | Valid Acc @1:  84.87% | Valid Acc @5:  98.68%
+Epoch: 09 | Epoch Time: 1m 30s
+	Train Loss: 0.091 | Train Acc @1:  97.03% | Train Acc @5:  99.96%
+	Valid Loss: 0.568 | Valid Acc @1:  84.87% | Valid Acc @5:  98.36%
+Epoch: 10 | Epoch Time: 1m 30s
+	Train Loss: 0.075 | Train Acc @1:  97.63% | Train Acc @5:  99.92%
+	Valid Loss: 0.543 | Valid Acc @1:  84.54% | Valid Acc @5:  98.68%
+Test Loss: 0.611 | Test Acc @1:  83.47% | Test Acc @5:  98.67%
+! 101
+Epoch: 01 | Epoch Time: 2m 13s
+	Train Loss: 2.267 | Train Acc @1:  51.50% | Train Acc @5:  78.46%
+	Valid Loss: 1.120 | Valid Acc @1:  71.28% | Valid Acc @5:  94.59%
+Epoch: 02 | Epoch Time: 2m 0s
+	Train Loss: 1.156 | Train Acc @1:  64.71% | Train Acc @5:  94.28%
+	Valid Loss: 1.051 | Valid Acc @1:  73.65% | Valid Acc @5:  94.26%
+Epoch: 03 | Epoch Time: 2m 0s
+	Train Loss: 1.009 | Train Acc @1:  67.75% | Train Acc @5:  95.78%
+	Valid Loss: 0.819 | Valid Acc @1:  75.68% | Valid Acc @5:  95.95%
+Epoch: 04 | Epoch Time: 2m 0s
+	Train Loss: 0.802 | Train Acc @1:  73.07% | Train Acc @5:  97.97%
+	Valid Loss: 0.668 | Valid Acc @1:  80.74% | Valid Acc @5:  98.31%
+Epoch: 05 | Epoch Time: 1m 59s
+	Train Loss: 0.687 | Train Acc @1:  77.70% | Train Acc @5:  98.00%
+	Valid Loss: 0.737 | Valid Acc @1:  76.35% | Valid Acc @5:  98.65%
+Epoch: 06 | Epoch Time: 2m 0s
+	Train Loss: 0.556 | Train Acc @1:  81.77% | Train Acc @5:  98.83%
+	Valid Loss: 0.625 | Valid Acc @1:  80.07% | Valid Acc @5:  99.32%
+Epoch: 07 | Epoch Time: 2m 0s
+	Train Loss: 0.422 | Train Acc @1:  86.29% | Train Acc @5:  99.66%
+	Valid Loss: 0.630 | Valid Acc @1:  81.08% | Valid Acc @5:  97.30%
+Epoch: 08 | Epoch Time: 2m 0s
+	Train Loss: 0.252 | Train Acc @1:  92.28% | Train Acc @5:  99.74%
+	Valid Loss: 0.455 | Valid Acc @1:  86.15% | Valid Acc @5:  99.32%
+Epoch: 09 | Epoch Time: 2m 0s
+	Train Loss: 0.146 | Train Acc @1:  95.18% | Train Acc @5:  99.92%
+	Valid Loss: 0.437 | Valid Acc @1:  86.15% | Valid Acc @5:  99.66%
+Epoch: 10 | Epoch Time: 1m 59s
+	Train Loss: 0.105 | Train Acc @1:  96.99% | Train Acc @5:  99.92%
+	Valid Loss: 0.435 | Valid Acc @1:  86.15% | Valid Acc @5:  99.66%
+Test Loss: 0.608 | Test Acc @1:  82.93% | Test Acc @5:  98.66%
