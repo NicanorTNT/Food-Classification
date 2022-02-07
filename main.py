@@ -7,6 +7,7 @@ import torch
 import torchvision
 import numpy as np
 import torch.nn as nn
+from PIL import ImageFile
 import torch.optim as optim
 from datetime import datetime
 import matplotlib.pyplot as plt
@@ -31,22 +32,25 @@ data_transforms = {
 }
 
 # data_dir = 'data/hymenoptera_data'
-data_dir = 'data/FFoCat'
+data_dir = 'E:/Git/Food-Classification/data/FFoCat'
 
 
-def imshow(inp, title=None):
-    """Imshow for Tensor."""
+def imshow(inp, title=None, wait=True):
     inp = inp.numpy().transpose((1, 2, 0))
     mean = np.array([0.485, 0.456, 0.406])
     std = np.array([0.229, 0.224, 0.225])
     inp = std * inp + mean
     inp = np.clip(inp, 0, 1)
+
     plt.imshow(inp)
 
     if title is not None:
         plt.title(title)
 
-    plt.pause(0.001)  # pause a bit so that plots are updated
+    if wait:
+        plt.pause(0.001)  # pause a bit so that plots are updated
+    else:
+        plt.pause(10)
 
 
 def train_model(model, criterion, optimizer, scheduler, device, dataloaders, dataset_sizes, modelString, num_epochs=20,
@@ -145,7 +149,7 @@ def train_model(model, criterion, optimizer, scheduler, device, dataloaders, dat
     }
     torch.save(bestModel, './ptFolder/' + modelString + str(batchSize).replace('.', '') + 'Epochs' + str(
         num_epochs) + optimizerString + '.pth')
-    pathToImg = 'E:/Git/Food Classification/images/' + modelString + str(batchSize).replace('.', '') + 'Epochs' + str(
+    pathToImg = 'E:/Git/Food-Classification/images/' + modelString + str(batchSize).replace('.', '') + 'Epochs' + str(
         num_epochs) + optimizerString + '.png'
 
     plotValues(range(num_epochs), train_losses, valid_losses, train_accs, valid_accs, "loss", 'acc', pathToImg)
@@ -162,14 +166,16 @@ def train_model(model, criterion, optimizer, scheduler, device, dataloaders, dat
 
 def visualize_model(model, device, dataloaders, class_names, num_images=6):
     was_training = model.training
-    model.eval()
+    # model.eval()
     images_so_far = 0
-    # fig = plt.figure()
 
+    if torch.cuda.is_available():
+        model.cuda()
+    # fig = plt.figure()
     with torch.no_grad():
         for i, (inputs, labels) in enumerate(dataloaders['valid']):
             inputs = inputs.to(device)
-            # labels = labels.to(device)
+            labels = labels.to(device)
 
             outputs = model(inputs)
             _, preds = torch.max(outputs, 1)
@@ -178,10 +184,13 @@ def visualize_model(model, device, dataloaders, class_names, num_images=6):
                 images_so_far += 1
                 ax = plt.subplot(num_images // 2, 2, images_so_far)
                 ax.axis('off')
-                ax.set_title('predicted: {}'.format(class_names[preds[j]]))
+                print(preds, j)
+                print(preds.data[j].item(), len(class_names))
+                ax.set_title('predicted: {}'.format(class_names[preds.data[j].item()]))
                 imshow(inputs.cpu().data[j])
 
                 if images_so_far == num_images:
+                    print("qui")
                     model.train(mode=was_training)
                     return
         model.train(mode=was_training)
@@ -213,15 +222,17 @@ def plotValues(rangePlot, trainLossPlot, validLossPlot, trainAccPlot, validAccPl
 
 
 def train_models_base():
-    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in ['train', 'valid']}
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in
+                      ['train', 'valid']}
 
-    for i in ['resnet18', 'resnet34', 'resnet50', 'resnet101']:
+    for i in ['resnet101']:
         print('------------------------------------------------------------------------')
         print(i)
         dataloaders = {x: torch.utils.data.DataLoader(image_datasets[x], batch_size=32,
                                                       shuffle=True, num_workers=8)
                        for x in ['train', 'valid']}
         dataset_sizes = {x: len(image_datasets[x]) for x in ['train', 'valid']}
+
         class_names = image_datasets['train'].classes
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -252,7 +263,8 @@ def train_models_base():
 
 
 def train_batch_size(batchs):
-    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in ['train', 'valid']}
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in
+                      ['train', 'valid']}
 
     for i in batchs:
         print('------------------------------------------------------------------------')
@@ -285,9 +297,10 @@ def train_batch_size(batchs):
 
 
 def train_optimizer():
-    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in ['train', 'valid']}
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in
+                      ['train', 'valid']}
 
-    for i in ['SGD', 'Adam']:
+    for i in ['Adam']:
         print('------------------------------------------------------------------------')
         print(i)
         dataloaders = {x: torch.utils.data.DataLoader(image_datasets[x], batch_size=8, shuffle=True, num_workers=8)
@@ -316,7 +329,7 @@ def train_optimizer():
 
         train_model(model=model_ft, criterion=criterion, optimizer=optimizer_ft, scheduler=exp_lr_scheduler,
                     device=device, dataloaders=dataloaders, dataset_sizes=dataset_sizes,
-                    modelString='resnet50', batchSize=8, optimizerString=i)
+                    modelString='resnet50', batchSize=8, optimizerString=i, num_epochs=10)
 
 
 def show_examples_classes():
@@ -331,13 +344,134 @@ def show_examples_classes():
     # Make a grid from batch
     out = torchvision.utils.make_grid(inputs)
     class_names = image_datasets['train'].classes
+    # print(image_datasets['train'])
+    images_so_far = 0
+
+    # for j in range(inputs.size()[0]):
+    #     images_so_far += 1
+    #     ax = plt.subplot(6 // 2, 2, images_so_far)
+    #     ax.axis('off')
+    #     imshow(inputs.cpu().data[j])
+    #
+    #     if images_so_far == 6:
+    #         imshow(inputs.cpu().data[j], wait=False)
+    #         print("qui")
+    #
+    #         # model.train(mode=was_training)
+    #         break
+
+    print(out)
 
     imshow(out, title=[class_names[x] for x in classes])
     plt.ioff()
     plt.show()
 
 
+def load_best(resnet='', epochs='', optimizer=''):
+    if resnet == 'resnet18':
+        model = models.resnet18(pretrained=True)
+    elif resnet == 'resnet34':
+        model = models.resnet34(pretrained=True)
+    elif resnet == 'resnet50':
+        model = models.resnet50()
+    else:
+        model = models.resnet101(pretrained=True)
+
+    modelString = resnet + epochs + 'Epochs20' + optimizer + '.pth'
+    print('E:/Git/Food-Classification/ptFolder/' + modelString)
+    model.load_state_dict(torch.load('E:/Git/Food-Classification/ptFolder/' + modelString)['model_state'], strict=False)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x), data_transforms[x]) for x in
+                      ['train', 'valid']}
+    dataloaders = {x: torch.utils.data.DataLoader(image_datasets[x], batch_size=8, shuffle=True, num_workers=8)
+                   for x in ['train', 'valid']}
+
+    test_iterator = dataloaders['valid']
+
+    class_names = image_datasets['train'].classes
+    # visualize_model(model=model, device=device, dataloaders=dataloaders, class_names=class_names, num_images=6)
+
+    print("qui")
+
+    images, labels, probs = get_predictions(model, test_iterator, device)
+
+    pred_labels = torch.argmax(probs, 1)
+
+    corrects = torch.eq(labels, pred_labels)
+
+    incorrect_examples = []
+
+    for image, label, prob, correct in zip(images, labels, probs, corrects):
+        if not correct:
+            incorrect_examples.append((image, label, prob))
+
+    incorrect_examples.sort(reverse=True, key=lambda x: torch.max(x[2], dim=0).values)
+
+    N_IMAGES = 36
+
+    plot_most_incorrect(incorrect_examples, class_names, N_IMAGES)
+
+
+def plot_most_incorrect(incorrect, classes, n_images, normalize=True):
+    rows = int(np.sqrt(n_images))
+    cols = int(np.sqrt(n_images))
+
+    fig = plt.figure(figsize=(25, 20))
+
+    for i in range(rows * cols):
+
+        ax = fig.add_subplot(rows, cols, i + 1)
+
+        image, true_label, probs = incorrect[i]
+        image = image.permute(1, 2, 0)
+        true_prob = probs[true_label]
+        incorrect_prob, incorrect_label = torch.max(probs, dim=0)
+        true_class = classes[true_label]
+        print(incorrect_label)
+        incorrect_class = classes[incorrect_label]
+
+        if normalize:
+            image = normalize_image(image)
+
+        ax.imshow(image.cpu().numpy())
+        ax.set_title(f'true label: {true_class} ({true_prob:.3f})\n' \
+                     f'pred label: {incorrect_class} ({incorrect_prob:.3f})')
+        ax.axis('off')
+
+    fig.subplots_adjust(hspace=0.4)
+
+
+def get_predictions(model, iterator, device):
+    import torch.nn.functional as F
+    model.eval()
+    if torch.cuda.is_available():
+        model.cuda()
+    images = []
+    labels = []
+    probs = []
+
+    with torch.no_grad():
+        for (x, y) in iterator:
+            x = x.to(device)
+
+            y_pred = model(x)
+
+            y_prob = F.softmax(y_pred, dim=-1)
+            top_pred = y_prob.argmax(1, keepdim=True)
+
+            images.append(x.cpu())
+            labels.append(y.cpu())
+            probs.append(y_prob.cpu())
+
+    images = torch.cat(images, dim=0)
+    labels = torch.cat(labels, dim=0)
+    probs = torch.cat(probs, dim=0)
+
+    return images, labels, probs
+
+
 if __name__ == '__main__':
+    ImageFile.LOAD_TRUNCATED_IMAGES = True
     now = datetime.now()
     current_time_start = now.strftime("%H:%M:%S")
     print("Current Time =", current_time_start)
@@ -347,7 +481,8 @@ if __name__ == '__main__':
     # train_batch_size([8, 16, 32, 64, 128])
     # train_optimizer()
 
-    show_examples_classes()
+    # show_examples_classes()
+    load_best(resnet='resnet50', epochs='8', optimizer='Adam')
 
     current_time = datetime.now().strftime("%H:%M:%S")
     print("Current Time =", current_time, current_time_start)
