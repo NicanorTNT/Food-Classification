@@ -116,3 +116,7 @@ dmypy.json
 /ptFolder/
 /.idea/
 *.pt
+
+# Output di addestramento e strumenti
+/runs/
+.ruff_cache/
